@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b101f">
+  <title>Kill Screen Arcade</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div id="viewport">
+    <div class="cabinet">
+      <header class="masthead">
+        <div class="brand">
+          <img class="brand-mark" src="/assets/kill-screen-logo.png" alt="">
+          <div><div class="wordmark">KILL <span>SCREEN</span></div><div class="brand-sub">ARCADE</div></div>
+        </div>
+        <img class="header-sprites" src="/assets/arcade-parade.png" alt="" aria-hidden="true">
+        <div class="tools">
+          <span id="connection" class="connection"><i></i><span>KEYBOARD READY</span></span>
+          <button id="flip" class="icon-button" type="button" title="Flip seats (R)" aria-label="Flip seats">↻</button>
+          <button id="fullscreen" class="icon-button fullscreen" type="button" title="Fullscreen" aria-label="Toggle fullscreen"><i></i></button>
+          <button id="setup" class="icon-button" type="button" title="Cabinet setup (S)" aria-label="Cabinet setup">⚙</button>
+        </div>
+      </header>
+
+      <main>
+        <div class="intro">
+          <h1>Game library</h1>
+          <span id="demo" class="mode">DEMO LIBRARY</span>
+        </div>
+
+        <section class="feature" aria-label="Selected game">
+          <div id="artwork" class="artwork" aria-hidden="true">
+            <img id="preview-image" alt="" hidden>
+            <video id="preview-video" muted loop playsinline preload="none" disablepictureinpicture hidden></video>
+            <img id="marquee-image" alt="" hidden>
+          </div>
+          <div class="feature-body">
+            <div id="game-meta" class="game-meta"></div>
+            <h2 id="game-title">Opening the library…</h2>
+            <p id="game-description"></p>
+            <div class="feature-actions">
+              <button id="play" type="button" class="primary"><span class="triangle" aria-hidden="true"></span> <span id="play-label">Play game</span></button>
+              <button id="favorite" class="feature-button" type="button" title="Toggle favorite (F)" aria-label="Toggle favorite" aria-pressed="false">☆</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="library" aria-labelledby="library-heading">
+          <div class="library-controls">
+            <h2 id="library-heading">Browse games</h2>
+            <div class="search">
+              <label for="search" class="sr-only">Search games</label>
+              <input id="search" type="search" placeholder="Find a game" autocomplete="off" spellcheck="false">
+              <button id="search-open" class="icon-button" type="button" title="Find a game (/)" aria-label="Find a game"><i></i></button>
+            </div>
+          </div>
+          <div class="filter-bar">
+            <div class="filters" role="group" aria-label="Filter games">
+              <button type="button" data-filter="all" aria-pressed="true">All games</button>
+              <button type="button" data-filter="favorites" aria-pressed="false"><span aria-hidden="true">☆</span> Favorites</button>
+              <button type="button" data-filter="vertical" aria-pressed="false"><span class="vertical-icon" aria-hidden="true"></span> Vertical</button>
+              <button type="button" data-filter="recent" aria-pressed="false">Recent</button>
+            </div>
+            <span id="count" class="count"></span>
+          </div>
+          <div id="game-list" class="game-list" aria-label="Games"></div>
+          <p id="empty" class="empty" hidden></p>
+        </section>
+      </main>
+
+      <footer>
+        <div id="notice" class="notice" role="status"></div>
+        <div class="footer-controls" aria-label="Navigation shortcuts">
+          <span><kbd>↑</kbd><kbd>↓</kbd> Browse</span>
+          <span><kbd>←</kbd><kbd>→</kbd> Filters</span>
+          <span><kbd class="long-key">Enter</kbd> Play</span>
+          <span><kbd>F</kbd> Favorite</span>
+          <span><kbd>R</kbd> Flip seats</span>
+        </div>
+        <span class="footer-mark sprite sprite-star" aria-hidden="true"></span>
+      </footer>
+    </div>
+
+    <dialog id="settings">
+      <div class="dialog-head"><h2>Cabinet setup</h2><button class="icon-button close" type="button" data-close="settings" aria-label="Close setup">×</button></div>
+      <form id="setup-form">
+        <label>MAME executable <input name="mamePath" placeholder="C:\MAME\mame.exe" required></label>
+        <label>ROM folder <input name="romPath" placeholder="C:\MAME\roms" required></label>
+        <label>Local artwork folder <small>Optional</small><input name="artPath" placeholder="C:\MAME\extras"></label>
+        <label>Online source <select name="provider">
+          <option value="libretro">Libretro artwork</option><option value="arcadedb">Arcade Database (ArcadeItalia)</option>
+          <option value="thegamesdb">TheGamesDB</option><option value="offline">Local artwork only</option>
+        </select></label>
+        <p id="provider-hint" class="field-hint"></p>
+        <label>MAME game rotation <select name="rotation">
+          <option value="mame">Use MAME configuration</option><option value="clockwise">90° clockwise (-ror)</option><option value="counterclockwise">90° counterclockwise (-rol)</option>
+        </select></label>
+        <div class="dialog-buttons">
+          <button type="submit" class="primary">Save &amp; scan ROMs</button>
+          <button id="rescan" type="button">Rescan ROMs</button>
+          <button id="sync" type="button">Sync artwork</button>
+        </div>
+        <p id="setup-status" role="status" class="field-hint"></p>
+      </form>
+      <div class="setup-display">
+        <h3>Launcher display &amp; controls</h3>
+        <label>Launcher rotation <select id="display-rotation">
+          <option value="0">Use Windows display orientation</option>
+          <option value="90">90° clockwise</option><option value="-90">90° counterclockwise</option>
+        </select></label>
+        <div class="dialog-buttons">
+          <button id="video-previews" type="button" aria-pressed="true">Video previews on</button>
+          <button id="calibrate" type="button">Calibrate joystick</button>
+          <button id="reset-controls" type="button">Reset joystick mappings</button>
+        </div>
+        <p class="field-hint">Default controller buttons · A play, B back, X favorite, Y flip seats, Start setup.</p>
+      </div>
+    </dialog>
+
+    <dialog id="calibration">
+      <div class="dialog-head"><h2>Joystick calibration</h2><button class="icon-button close" type="button" data-close="calibration" aria-label="Close calibration">×</button></div>
+      <p id="calibration-status" role="status"></p>
+      <p class="field-hint">Use one joystick and release each direction or button before the next prompt.</p>
+      <div class="dialog-buttons"><button id="skip-control" type="button">Skip optional control</button><button type="button" data-close="calibration">Cancel</button></div>
+    </dialog>
+  </div>
+</body>
+</html>
