@@ -1,6 +1,17 @@
 # Kill Screen Arcade
 
-Kill Screen Arcade is a Windows MAME launcher for a portrait cocktail cabinet. It runs a local web interface and uses the MAME installation already on the cabinet.
+Kill Screen Arcade is a Windows MAME launcher for a portrait cocktail cabinet. It runs a local web interface and uses the MAME installation already on the cabinet. Kill Screen is named from the "Documentary" King of Kong: A Fist-Full of Quarters, which is when a player advances to a screen/level but the game cannot progress further. Thus, preventing the player from proceeding and becoming a kill screen.
+
+## Purpose
+
+This is currently a MAME frontend only. It is not designed as a frontend for other emulators at the moment.
+
+There are other frontends for MAME but the vast majority are designed for traditional arcade cabinets, not in a cocktail orientation. They are also more complex to configure. The goal of Kill Screen Arcade is to be lightweight, simple, and still be effective as a controller input front end.
+
+#Requirements
+
+Node.js
+A web browser such as Chrome, Edge, Firefox, etc. to load the frontend.
 
 ## Start the launcher
 
