@@ -1,17 +1,24 @@
 # Kill Screen Arcade
 
-Kill Screen Arcade is a Windows MAME launcher for a portrait cocktail cabinet. It runs a local web interface and uses the MAME installation already on the cabinet. Kill Screen is named from the "Documentary" King of Kong: A Fist-Full of Quarters, which is when a player advances to a screen/level but the game cannot progress further. Thus, preventing the player from proceeding and becoming a kill screen.
+Kill Screen Arcade is a lightweight Windows MAME frontend for cocktail arcade cabinets with portrait displays. Browse games with a joystick, watch gameplay previews, and flip the menu 180° for the player across the table. The interface runs locally in a browser and launches games using your existing MAME installation.
+
+## Screenshots
+
+| Game library and gameplay preview | Cabinet setup and joystick controls |
+| :---: | :---: |
+| [![Street Fighter II selected in the portrait game library with a gameplay preview](docs/screenshots/game-browser.png)](docs/screenshots/game-browser.png) | [![Cabinet setup showing ROM scanning, artwork sources, display rotation, and joystick calibration](docs/screenshots/cabinet-setup.png)](docs/screenshots/cabinet-setup.png) |
+
+Select either screenshot to see it at full size. Games shown are not included.
 
 ## Purpose
 
-This is currently a MAME frontend only. It is not designed as a frontend for other emulators at the moment.
+Kill Screen Arcade focuses on MAME and simple joystick navigation from either side of a cocktail cabinet. The name comes from the documentary *The King of Kong: A Fistful of Quarters*. A kill screen is a point where a game can no longer progress.
 
-There are other frontends for MAME but the vast majority are designed for traditional arcade cabinets, not in a cocktail orientation. They are also more complex to configure. The goal of Kill Screen Arcade is to be lightweight, simple, and still be effective as a controller input front end.
+## Requirements
 
-#Requirements
-
-Node.js
-A web browser such as Chrome, Edge, Firefox, etc. to load the frontend.
+- Windows with Node.js 24 LTS or newer
+- A web browser such as Chrome, Edge, or Firefox
+- MAME and your own ROMs to play games
 
 ## Start the launcher
 
