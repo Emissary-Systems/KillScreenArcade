@@ -3,6 +3,14 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24" },
-  "scripts": { "start": "node server/index.js" }
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "build:windows": "node scripts/build-windows.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
 }

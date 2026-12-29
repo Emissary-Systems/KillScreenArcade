@@ -4,14 +4,20 @@ import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
+import { isSea, getAsset, getAssetKeys } from 'node:sea';
+import { homedir } from 'node:os';
+import { spawn } from 'node:child_process';
 import { displayTitle, mameProcess, scanRoms, validatePaths } from './mame.js';
 import { createMedia, imageTypes } from './media.js';
 import { previewGames } from './preview.js';
 import { createPreviews, serveClip } from './previews.js';
 
-const root = path.dirname(fileURLToPath(new URL('../package.json', import.meta.url)));
-const dataDir = path.resolve(process.env.ARCADE_DATA_DIR || path.join(root, 'data'));
-const configFile = path.resolve(process.env.ARCADE_CONFIG || path.join(root, 'config.local.json'));
+const packaged = isSea();
+const assets = packaged ? new Set(getAssetKeys()) : null;
+const root = packaged ? path.dirname(process.execPath) : path.dirname(fileURLToPath(new URL('../package.json', import.meta.url)));
+const storage = packaged ? path.join(process.env.LOCALAPPDATA || homedir(), 'KillScreenArcade') : root;
+const dataDir = path.resolve(process.env.ARCADE_DATA_DIR || path.join(storage, 'data'));
+const configFile = path.resolve(process.env.ARCADE_CONFIG || path.join(storage, 'config.local.json'));
 const port = Number(process.env.PORT || 17380);
 if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error('Choose a PORT from 1024 to 65535.');
 const token = randomBytes(24).toString('hex');
@@ -24,7 +30,9 @@ const mime = {
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
   '.ttf': 'font/ttf',
+  '.txt': 'text/plain; charset=utf-8',
 };
+if (packaged) await mkdir(storage, { recursive: true });
 await mkdir(dataDir, { recursive: true });
 const db = new DatabaseSync(path.join(dataDir, 'arcade.sqlite'));
 db.exec(`
@@ -264,7 +272,9 @@ async function serve(req, res) {
   }
   const file = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
   if (!/^(?:assets\/)?[a-zA-Z0-9_.-]+$/.test(file) || !mime[path.extname(file)]) return error(404, 'File not found.');
-  const bytes = await readFile(path.join(root, 'public', file)).catch(() => null);
+  const bytes = packaged
+    ? (assets.has(file) ? Buffer.from(getAsset(file)) : null)
+    : await readFile(path.join(root, 'public', file)).catch(() => null);
   return bytes ? send(res, 200, bytes, mime[path.extname(file)]) : error(404, 'File not found.');
 }
 
@@ -278,12 +288,11 @@ server.requestTimeout = 210_000;
 server.listen(port, '127.0.0.1', () => {
   const url = `http://127.0.0.1:${port}`;
   console.log(`Kill Screen Arcade is open at ${url}`);
-  if (process.platform === 'win32' && process.argv.includes('--open')) {
-    import('node:child_process').then(({ spawn }) => {
-      const browser = spawn('explorer.exe', [url], { detached: true, stdio: 'ignore' });
-      browser.once('error', () => console.log(`Open ${url} in your browser.`));
-      browser.unref();
-    });
+  if (packaged) console.log('Keep this window open while playing. Press Ctrl+C to stop.\nLicenses: ' + url + '/licenses.txt');
+  if (process.platform === 'win32' && (packaged || process.argv.includes('--open')) && !process.argv.includes('--no-open')) {
+    const browser = spawn(path.join(process.env.SystemRoot, 'explorer.exe'), [url], { detached: true, stdio: 'ignore' });
+    browser.once('error', () => console.log(`Open ${url} in your browser.`));
+    browser.unref();
   }
   if (!isDemo()) void scan();
 });

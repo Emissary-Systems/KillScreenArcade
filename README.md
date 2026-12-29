@@ -2,6 +2,10 @@
 
 Kill Screen Arcade is a lightweight Windows MAME frontend for cocktail arcade cabinets with portrait displays. Browse games with a joystick, watch gameplay previews, and flip the menu 180° for the player across the table. The interface runs locally in a browser and launches games using your existing MAME installation.
 
+**[Download KillScreenArcade.exe for Windows x64](https://github.com/Emissary-Systems/KillScreenArcade/releases/latest/download/KillScreenArcade.exe)** · [Release notes and checksum](https://github.com/Emissary-Systems/KillScreenArcade/releases/latest)
+
+No installer or separate Node.js installation is needed. You can try the demo library before configuring MAME.
+
 ## Screenshots
 
 | Game library and gameplay preview | Cabinet setup and joystick controls |
@@ -16,20 +20,30 @@ Kill Screen Arcade focuses on MAME and simple joystick navigation from either si
 
 ## Requirements
 
-- Windows with Node.js 24 LTS or newer
+- Windows x64
 - A web browser such as Chrome, Edge, or Firefox
 - MAME and your own ROMs to play games
 
 ## Start the launcher
 
-1. Make sure Node.js 24 LTS or newer is installed.
-2. Double-click [Start Arcade.cmd](Start%20Arcade.cmd), or run `npm start` and open [Kill Screen Arcade](http://127.0.0.1:17380/) in Edge or Chrome. Keep the server window open while you play.
+1. Download `KillScreenArcade.exe` from the [latest release](https://github.com/Emissary-Systems/KillScreenArcade/releases/latest) and save it wherever you want to keep it. The executable is unsigned, so Windows may show a publisher warning.
+2. Double-click the executable. It opens [Kill Screen Arcade](http://127.0.0.1:17380/) in your default browser. Keep the console window open while playing. Press **Ctrl+C** in that window to stop the launcher.
 3. Open **Cabinet setup** and enter the path to your MAME executable and ROM folder, such as `C:\MAME\mame.exe` and `C:\MAME\roms`. Select **Save & scan ROMs**. Before setup, the launcher shows an eight-game demo library.
 4. Use the fullscreen button or press **F11**. If Windows already displays the monitor in portrait, keep **Launcher rotation** on **Use Windows display orientation**. If Windows is in landscape and the panel is mounted sideways, choose the matching 90° rotation. **Flip seats** turns the menu 180°.
 
 The scan recognizes MAME short names from top-level ZIP and 7z archives and unpacked set directories, including the usual per-game CHD folders. It uses the configured MAME executable to identify sets, and skips BIOS, devices, and machines with software lists. Keep any required parent sets, BIOS archives, and CHDs in your MAME ROM path. The scan identifies candidates without auditing the contents of their ROM files.
 
 Kill Screen Arcade starts MAME in the executable’s directory so it uses the cabinet’s existing settings and gameplay input mappings. **MAME game rotation** defaults to the existing MAME configuration. Its two override options pass MAME’s `-ror` or `-rol` switch. Cocktail DIP switches, per-game screen flips, and exiting games continue to use MAME’s own settings. [MAME command-line reference](https://docs.mamedev.org/commandline/commandline-all.html)
+
+### Storage and updates
+
+The executable keeps settings and cached data under `%LOCALAPPDATA%\KillScreenArcade`. To update, stop the launcher and replace the executable. If switching from the source version, close both launchers and copy `config.local.json` and the `data` folder from the project into that directory before first use. Run only one version at a time.
+
+### Run or build from source
+
+With Node.js 24 LTS or newer, double-click [Start Arcade.cmd](Start%20Arcade.cmd) or run `npm start` and open [the launcher](http://127.0.0.1:17380/). The source version stores settings and data in the project directory.
+
+To build the executable on Windows x64 with Node.js 26 LTS, run `npm ci` followed by `npm run build:windows`. The build downloads the matching Node.js license and writes the executable and SHA-256 checksum to `dist`.
 
 ## Controls
 

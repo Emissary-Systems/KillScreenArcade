@@ -1,3 +1,4 @@
 data/
 config.local.json
 node_modules/
+dist/
