@@ -60,3 +60,11 @@ The launcher looks up the selected title after a short pause. Use **Sync artwork
 Leave a game selected for a moment to start a muted, looping gameplay clip in the artwork panel. The launcher looks up the MAME short name in a public video-snap collection and caches clips in `data\videos` so they can play offline after the first download. The screenshot remains visible while a clip loads or when a clip is unavailable. **Video previews** in Cabinet setup toggles autoplay. [MAME Video Snaps collection](https://archive.org/details/mame-videos-snaps)
 
 To supply your own clips, put files such as `video\ffight.mp4` or `video\ffight.webm` under **Local artwork folder**. The launcher tries the exact ROM name first, then the parent set for a clone. **Local artwork only** allows local and cached videos and disables new downloads.
+
+## Contributing
+
+Improvements are welcome through pull requests. See the [contributing guide](CONTRIBUTING.md) for setup, testing, and review steps.
+
+## License
+
+Kill Screen Arcade is available under the [MIT license](LICENSE). The bundled Press Start 2P font has its own [SIL Open Font License](public/assets/PressStart2P-OFL.txt). Third-party game artwork and footage belong to their respective owners.
